@@ -22,6 +22,8 @@ import {
     type AgentShellListEntry,
 } from '../agentUtils/agentShell/agentShellListing';
 import type { AgentToolContext, AgentToolDefinition, AgentToolResult } from './agentToolTypes';
+import { imageToTextSchema } from './agentToolSchemas';
+import { writeUpdate } from '../agentWork/agentWriteUpdate';
 
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.tif', '.tiff']);
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -167,6 +169,7 @@ export const createImageToTextTool = (): AgentToolDefinition => ({
     name: 'image_to_text',
     description:
         'Read an uploaded workspace image with the LLM (vision OCR). Writes a .ocr.txt sidecar and returns extracted text plus a short description. Prefer this over execute_script/Pillow for OCR.',
+    schema: imageToTextSchema,
     execute: async (ctx, args): Promise<AgentToolResult> => {
         if (!ctx.llmConfig) {
             return {
@@ -350,7 +353,6 @@ export const createImageToTextTool = (): AgentToolDefinition => ({
             updatedAtUtc: new Date(),
         });
 
-        const { writeUpdate } = await import('./agentToolRegistry');
         await writeUpdate({
             agentInstanceId: ctx.agentInstanceId,
             userId: ctx.userId,

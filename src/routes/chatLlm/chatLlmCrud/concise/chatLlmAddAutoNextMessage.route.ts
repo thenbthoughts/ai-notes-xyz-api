@@ -10,7 +10,7 @@ import { llmPendingTaskTypes } from '../../../../utils/llmPendingTask/llmPending
 import { ModelChatLlmThread } from '../../../../schema/schemaChatLlm/SchemaChatLlmThread.schema';
 import { getMongodbObjectOrNull } from '../../../../utils/common/getMongodbObjectOrNull';
 
-import agentInitiateFunc from '../agent/agentInit';
+import agentInitiateFunc from '../agent/agentCrud/agentInitiateFunc';
 import { runChatShellForThread } from '../shellExecute/runChatShellForThread';
 
 // Router

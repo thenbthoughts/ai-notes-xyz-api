@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import type { ZodType } from 'zod';
 import { IAgentGoal } from '../../../../../types/typesSchema/typesChatLlm/typesAgent/SchemaAgentGoal.types';
 import { IAgentMemory } from '../../../../../types/typesSchema/typesChatLlm/typesAgent/SchemaAgentMemory.types';
 import { IAgentUpdate } from '../../../../../types/typesSchema/typesChatLlm/typesAgent/SchemaAgentUpdate.types';
@@ -33,5 +34,6 @@ export interface AgentToolResult {
 export interface AgentToolDefinition {
     name: string;
     description: string;
+    schema: ZodType;
     execute: (ctx: AgentToolContext, args: Record<string, unknown>) => Promise<AgentToolResult>;
 }

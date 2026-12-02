@@ -1,9 +1,6 @@
 /**
- * One Agent Brain tick.
- *
- * User Request → Agent Brain [Think → Plan → Use Tool → Observe → Repeat] → Final Answer
- *
- * Re-enqueues while status === pending until goals finish or budget forces final answer.
+ * Claim one pending agent run, run the LangChain agent, then release or finish.
+ * Re-enqueues while status stays pending. Budget max still writes a final answer.
  */
 import mongoose from 'mongoose';
 
@@ -16,13 +13,13 @@ import {
     agentTickRelease,
     agentTickSynthesize,
 } from './agentWork/agentTickSteps';
-import { runBrainTick } from './agentBrain/runBrainTick';
+import { runLangchainAgentForInstance } from './agentLangchain/runLangchainAgent';
 import {
     budgetLimitsFromAgentDoc,
     computeAgentBudgetStatus,
 } from './agentStats/agentBudget';
 import writeAgentLog from './agentUtils/agentWriteLog';
-import { writeUpdate } from './agentWork/agentToolRegistry';
+import { writeUpdate } from './agentWork/agentWriteUpdate';
 
 export const agentProcessTick = async (
     agentInstanceId: mongoose.Types.ObjectId | string
@@ -116,7 +113,7 @@ export const agentProcessTick = async (
             return;
         }
 
-        await runBrainTick(agentInstanceId);
+        await runLangchainAgentForInstance(agentInstanceId);
 
         if (await agentTickFinishIfDone(agentInstanceId)) {
             await ModelAgentInstance.findByIdAndUpdate(id, {
