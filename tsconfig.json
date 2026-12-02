@@ -30,7 +30,8 @@
     // "moduleResolution": "node10",                     /* Specify how TypeScript looks up a file from a given module specifier. */
     "baseUrl": "./",                                     /* Required for paths; package "exports" subpaths otherwise need moduleResolution node16+. */
     "paths": {
-      "@opencode-ai/sdk/v2": ["node_modules/@opencode-ai/sdk/dist/v2/index"]
+      "@opencode-ai/sdk/v2": ["node_modules/@opencode-ai/sdk/dist/v2/index"],
+      "@langchain/langgraph/prebuilt": ["node_modules/@langchain/langgraph/dist/prebuilt/index.d.ts"]
     },
     // "rootDirs": [],                                   /* Allow multiple folders to be treated as one when resolving modules. */
     // "typeRoots": [],                                  /* Specify multiple folders that act like './node_modules/@types'. */
